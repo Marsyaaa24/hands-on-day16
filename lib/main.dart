@@ -5,6 +5,8 @@ import 'package:flutter_note_marsya/firebase_options.dart';
 import 'package:flutter_note_marsya/pages/note_home_page.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
+import 'package:flutter_note_marsya/services/auth_service.dart';
+import 'package:flutter_note_marsya/pages/login_page.dart';
 
 Future main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +36,25 @@ class MyApp extends StatelessWidget {
           seedColor: const Color.fromARGB(255, 192, 0, 121),
         ),
       ),
-      home: NoteHomePage(),
+      home: StreamBuilder(
+        stream: AuthService().authState,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          // Jika user sudah login → masuk ke NoteHome
+          if (snapshot.hasData) {
+            return NoteHomePage();
+          }
+
+          // Jika belum login → masuk ke LoginPage
+          return const LoginPage();
+       },
+),
+
     );
   }
 }

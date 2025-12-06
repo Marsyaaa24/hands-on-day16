@@ -28,6 +28,7 @@ class _NoteHomePageState extends State<NoteHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('My Notes'), elevation: 0),
+      
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.push(
@@ -116,6 +117,8 @@ class _NoteHomePageState extends State<NoteHomePage> {
                       ),
                     );
                   },
+
+                  
                 ),
               );
             },

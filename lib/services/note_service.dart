@@ -4,16 +4,23 @@ class NoteService {
   final _db = FirebaseFirestore.instance;
 
   Stream<List<Map<String, dynamic>>> getNotes() {
-    return _db
-        .collection("notes")
-        .orderBy("createdAt", descending: true)
-        .snapshots()
-        .map((snap) => snap.docs.map((d) {
-              final data = d.data();
-              data['id'] = d.id;
-              return data;
-            }).toList());
-  }
+  return _db
+      .collection("notes")
+      .orderBy("createdAt", descending: true)
+      .snapshots()
+      .map((snap) => snap.docs.map((d) {
+            final data = d.data();
+            data['id'] = d.id;
+
+            // fallback biar gak null
+            if (data['createdAt'] == null) {
+              data['createdAt'] = Timestamp.now();
+            }
+
+            return data;
+          }).toList());
+}
+
 
   Future<void> addNote(String title, String content) {
     return _db.collection("notes").add({
